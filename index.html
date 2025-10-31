@@ -1,0 +1,1928 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFlow - Gestión ágil de proyectos - Gestor de Tareas Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0067b8;
+            --primary-dark: #005aa3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --box-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comfortaa', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--gray-800);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header mejorado */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-right: 10px;
+        }
+
+        .search-box input {
+            padding: 10px 15px 10px 40px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            width: 250px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+            width: 300px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Board container mejorado */
+        .board-container {
+            padding: 24px;
+            overflow-x: auto;
+            height: calc(100vh - 80px);
+        }
+
+        .board {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            min-height: 100%;
+        }
+
+        /* Listas mejoradas */
+        .list {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 300px;
+            min-width: 300px;
+            padding: 16px;
+            max-height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .list:hover {
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .list-header {
+            padding: 8px 0 16px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: 12px;
+        }
+
+        .list-title {
+            font-size: 16px;
+            color: var(--gray-800);
+        }
+
+        .list-options {
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 4px;
+            color: var(--gray-500);
+            transition: var(--transition);
+        }
+
+        .list-options:hover {
+            background-color: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .cards-container {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            padding: 4px;
+        }
+
+        /* Tarjetas mejoradas */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--gray-800);
+            line-height: 1.4;
+        }
+
+        .card-description {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .card-labels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .label {
+            height: 8px;
+            width: 40px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .label:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        .label-sm {
+            width: 24px;
+            height: 6px;
+        }
+
+        .label-green {
+            background-color: #61bd4f;
+        }
+
+        .label-yellow {
+            background-color: #f2d600;
+        }
+
+        .label-orange {
+            background-color: #ff9f1a;
+        }
+
+        .label-red {
+            background-color: #eb5a46;
+        }
+
+        .label-purple {
+            background-color: #c377e0;
+        }
+
+        .label-blue {
+            background-color: #0079bf;
+        }
+
+        .label-pink {
+            background-color: #ff78cb;
+        }
+
+        .label-sky {
+            background-color: #00c2e0;
+        }
+
+        .label-lime {
+            background-color: #51e898;
+        }
+
+        .label-black {
+            background-color: #344563;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .add-card {
+            color: var(--gray-600);
+            padding: 12px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            margin-top: 8px;
+        }
+
+        .add-card:hover {
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+        }
+
+        .add-list {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: var(--border-radius);
+            width: 300px;
+            min-width: 300px;
+            padding: 16px;
+            cursor: pointer;
+            color: var(--gray-700);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px dashed var(--gray-300);
+        }
+
+        .add-list:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Formularios mejorados */
+        .form-container {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            padding: 16px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 103, 184, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .form-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .form-cancel {
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--gray-500);
+            transition: var(--transition);
+        }
+
+        .form-cancel:hover {
+            color: var(--gray-700);
+            transform: scale(1.1);
+        }
+
+        /* Drag and drop mejorado */
+        .dragging {
+            opacity: 0.7;
+            transform: rotate(3deg);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .dropzone {
+            background-color: rgba(0, 121, 191, 0.08);
+            border: 2px dashed var(--primary);
+            border-radius: var(--border-radius);
+            min-height: 60px;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        /* Modal mejorado */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90%;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 24px 24px 0;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            width: 100%;
+            border: none;
+            resize: none;
+            overflow: hidden;
+            background-color: transparent;
+            color: var(--gray-800);
+            line-height: 1.4;
+        }
+
+        .modal-title:focus {
+            outline: none;
+            background-color: var(--gray-100);
+            border-radius: 4px;
+            padding: 4px 8px;
+        }
+
+        .modal-close {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray-500);
+            margin-left: 16px;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--gray-700);
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            display: flex;
+            gap: 24px;
+            padding: 0 24px 24px;
+        }
+
+        .modal-main {
+            flex: 1;
+        }
+
+        .modal-sidebar {
+            width: 200px;
+            min-width: 200px;
+        }
+
+        .modal-section {
+            margin-bottom: 28px;
+        }
+
+        .modal-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            color: var(--gray-700);
+        }
+
+        .modal-section-icon {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .modal-action {
+            background-color: var(--gray-100);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            width: 100%;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .modal-action:hover {
+            background-color: var(--gray-200);
+            transform: translateX(4px);
+        }
+
+        .modal-action-icon {
+            margin-right: 8px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .description-textarea {
+            width: 100%;
+            min-height: 100px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            padding: 12px;
+            resize: vertical;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .description-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 103, 184, 0.1);
+        }
+
+        .comment {
+            margin-bottom: 20px;
+            background: var(--gray-100);
+            border-radius: var(--border-radius);
+            padding: 16px;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            margin-right: 10px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .comment-date {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-left: 8px;
+        }
+
+        .comment-text {
+            color: var(--gray-700);
+            line-height: 1.5;
+        }
+
+        /* Submodales mejorados */
+        .submodal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+        }
+
+        .submodal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 24px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .submodal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .submodal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .submodal-close {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray-500);
+            transition: var(--transition);
+        }
+
+        .submodal-close:hover {
+            color: var(--gray-700);
+            transform: scale(1.1);
+        }
+
+        .submodal-body {
+            margin-bottom: 24px;
+        }
+
+        .submodal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .submodal-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .submodal-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .submodal-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .submodal-secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .submodal-secondary:hover {
+            background: var(--gray-300);
+        }
+
+        /* Estilos para etiquetas mejorados */
+        .labels-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .label-option {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .label-option:hover {
+            background-color: var(--gray-100);
+            border-color: var(--gray-300);
+        }
+
+        .label-option.selected {
+            background-color: rgba(0, 103, 184, 0.05);
+            border-color: var(--primary);
+        }
+
+        .label-preview {
+            width: 40px;
+            height: 8px;
+            border-radius: 4px;
+            margin-right: 12px;
+        }
+
+        .label-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .label-checkbox {
+            margin-left: auto;
+            transform: scale(1.2);
+        }
+
+        /* Estilos para mover tarjetas mejorados */
+        .move-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .move-option {
+            padding: 12px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+        }
+
+        .move-option:hover {
+            background-color: var(--gray-100);
+            border-color: var(--gray-300);
+        }
+
+        .move-option.selected {
+            background-color: rgba(0, 103, 184, 0.05);
+            border-color: var(--primary);
+        }
+
+        .move-option-icon {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        /* Responsive mejorado */
+        @media (max-width: 1024px) {
+            .board {
+                flex-wrap: wrap;
+            }
+
+            .list,
+            .add-list {
+                width: calc(50% - 10px);
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .search-box input:focus {
+                width: 100%;
+            }
+
+            .list,
+            .add-list {
+                width: 100%;
+            }
+
+            .modal-body {
+                flex-direction: column;
+            }
+
+            .modal-sidebar {
+                width: 100%;
+                order: -1;
+                margin-bottom: 20px;
+            }
+
+            .submodal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .board-container {
+                padding: 15px;
+            }
+
+            .user-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-400);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-500);
+        }
+
+        /* Estados de la aplicación */
+        .saved-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--success);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .saved-indicator.show {
+            opacity: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray-500);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <div>
+                <div class="logo-text">ProFlow - Gestión ágil de proyectos</div>
+                <div class="logo-subtitle">Gestor de tareas inteligente</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Buscar tareas...">
+            </div>
+            <div class="user-actions">
+                <button class="btn btn-outline" id="save-board">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+                <button class="btn btn-outline" id="load-board">
+                    <i class="fas fa-folder-open"></i> Cargar
+                </button>
+                <span class="saved-indicator" id="saved-indicator">
+                    <i class="fas fa-check-circle"></i> Guardado
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="board-container">
+        <div class="board" id="board">
+            <!-- Las listas se generarán dinámicamente con JavaScript -->
+        </div>
+    </div>
+
+    <!-- Modal principal de tarjeta -->
+    <div class="modal" id="card-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <textarea class="modal-title" id="modal-card-title" placeholder="Título de la tarjeta..."></textarea>
+                <span class="modal-close" id="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-main">
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <i class="fas fa-align-left modal-section-icon"></i>
+                            Descripción
+                        </div>
+                        <textarea class="description-textarea" id="modal-card-description"
+                            placeholder="Añadir una descripción más detallada..."></textarea>
+                    </div>
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <i class="fas fa-tags modal-section-icon"></i>
+                            Etiquetas
+                        </div>
+                        <div class="card-labels" id="modal-card-labels">
+                            <!-- Las etiquetas se generarán dinámicamente -->
+                        </div>
+                    </div>
+                    <div class="modal-section">
+                        <div class="modal-section-title">
+                            <i class="fas fa-comments modal-section-icon"></i>
+                            Comentarios
+                        </div>
+                        <div id="modal-card-comments">
+                            <!-- Los comentarios se generarán dinámicamente -->
+                        </div>
+                        <div class="comment">
+                            <div class="comment-header">
+                                <div class="comment-avatar">TU</div>
+                                <div class="comment-author">Tú</div>
+                            </div>
+                            <textarea class="description-textarea" id="new-comment"
+                                placeholder="Escribe un comentario..." style="min-height: 80px;"></textarea>
+                            <button class="form-submit" id="add-comment" style="margin-top: 12px;">
+                                <i class="fas fa-paper-plane"></i> Enviar comentario
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-sidebar">
+                    <div class="modal-section">
+                        <div class="modal-section-title">Añadir a la tarjeta</div>
+                        <div class="modal-actions">
+                            <button class="modal-action" id="add-label">
+                                <i class="fas fa-tag modal-action-icon"></i> Etiquetas
+                            </button>
+                            <button class="modal-action" id="change-list">
+                                <i class="fas fa-arrow-right modal-action-icon"></i> Mover
+                            </button>
+                            <button class="modal-action" id="delete-card" style="color: var(--danger);">
+                                <i class="fas fa-trash modal-action-icon"></i> Eliminar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submodal para gestionar etiquetas -->
+    <div class="submodal" id="labels-modal">
+        <div class="submodal-content">
+            <div class="submodal-header">
+                <div class="submodal-title">Gestionar etiquetas</div>
+                <span class="submodal-close" id="labels-modal-close">&times;</span>
+            </div>
+            <div class="submodal-body">
+                <div class="labels-container" id="labels-list">
+                    <!-- Las opciones de etiquetas se generarán dinámicamente -->
+                </div>
+            </div>
+            <div class="submodal-actions">
+                <button class="submodal-button submodal-primary" id="save-labels">
+                    <i class="fas fa-check"></i> Aplicar cambios
+                </button>
+                <button class="submodal-button submodal-secondary" id="cancel-labels">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submodal para mover tarjeta -->
+    <div class="submodal" id="move-modal">
+        <div class="submodal-content">
+            <div class="submodal-header">
+                <div class="submodal-title">Mover tarjeta</div>
+                <span class="submodal-close" id="move-modal-close">&times;</span>
+            </div>
+            <div class="submodal-body">
+                <div class="move-options" id="move-options">
+                    <!-- Las opciones de movimiento se generarán dinámicamente -->
+                </div>
+            </div>
+            <div class="submodal-actions">
+                <button class="submodal-button submodal-primary" id="save-move">
+                    <i class="fas fa-arrow-right"></i> Mover tarjeta
+                </button>
+                <button class="submodal-button submodal-secondary" id="cancel-move">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    <center>
+        ProFlow © 2025 - ProFlow con IA
+        ProFlow © 2025 - Creado por Profesor Bill Papas
+    </center>
+
+    <script>
+        // Estado inicial del tablero
+        let boardState = {
+            lists: [
+                {
+                    id: 1,
+                    title: "📋 Por Hacer",
+                    cards: [
+                        {
+                            id: 1,
+                            title: "Diseñar interfaz de usuario",
+                            description: "Crear wireframes para la nueva funcionalidad",
+                            labels: ["green", "blue"],
+                            comments: [
+                                { id: 1, author: "Ana", text: "¿Podemos revisar esto el viernes?", timestamp: "2023-05-15T10:30:00" }
+                            ]
+                        },
+                        {
+                            id: 2,
+                            title: "Revisar documentación",
+                            description: "Revisar la documentación del API antes de la implementación",
+                            labels: ["yellow"],
+                            comments: []
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "🚀 En Progreso",
+                    cards: [
+                        {
+                            id: 3,
+                            title: "Desarrollar funcionalidad de arrastrar",
+                            description: "Implementar drag and drop para las tarjetas con feedback visual",
+                            labels: ["blue", "orange"],
+                            comments: [
+                                { id: 2, author: "Carlos", text: "He encontrado un bug en el desplazamiento", timestamp: "2023-05-16T14:20:00" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "✅ Completado",
+                    cards: [
+                        {
+                            id: 4,
+                            title: "Configurar entorno de desarrollo",
+                            description: "Instalar todas las dependencias necesarias y configurar el workspace",
+                            labels: ["purple"],
+                            comments: []
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Definición de etiquetas disponibles
+        const availableLabels = [
+            { id: "green", name: "Frontend", color: "green" },
+            { id: "red", name: "Urgente", color: "red" },
+            { id: "purple", name: "Backend", color: "purple" },
+            { id: "blue", name: "Funcionalidad", color: "blue" },
+            { id: "pink", name: "Diseño", color: "pink" },
+            { id: "sky", name: "Base de datos", color: "sky" },
+            { id: "lime", name: "Testing", color: "lime" },
+        ];
+
+        // Variables globales
+        let draggedCard = null;
+        let draggedCardList = null;
+        let currentCardId = null;
+        let selectedLabels = [];
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function () {
+            renderBoard();
+            setupEventListeners();
+            loadBoardFromStorage();
+        });
+
+        // Renderizar el tablero
+        function renderBoard() {
+            const board = document.getElementById('board');
+            board.innerHTML = '';
+
+            // Verificar si hay listas
+            if (boardState.lists.length === 0) {
+                board.innerHTML = `
+                    <div class="empty-state" style="width: 100%; text-align: center;">
+                        <i class="fas fa-columns"></i>
+                        <h3>No hay listas creadas</h3>
+                        <p>Crea tu primera lista para comenzar a organizar tus tareas</p>
+                    </div>
+                `;
+                return;
+            }
+
+            boardState.lists.forEach(list => {
+                const listElement = createListElement(list);
+                board.appendChild(listElement);
+            });
+
+            // Añadir botón para agregar nueva lista
+            const addListButton = document.createElement('div');
+            addListButton.className = 'add-list';
+            addListButton.innerHTML = '<i class="fas fa-plus"></i> Añadir otra lista';
+            addListButton.addEventListener('click', showAddListForm);
+            board.appendChild(addListButton);
+        }
+
+        // Crear elemento de lista
+        function createListElement(list) {
+            const listElement = document.createElement('div');
+            listElement.className = 'list';
+            listElement.setAttribute('data-list-id', list.id);
+
+            // Contar tarjetas en la lista
+            const cardCount = list.cards.length;
+
+            listElement.innerHTML = `
+                <div class="list-header">
+                    <div class="list-title">${list.title} <span style="color: var(--gray-500); font-weight: normal;">(${cardCount})</span></div>
+                    <div class="list-options"><i class="fas fa-ellipsis-h"></i></div>
+                </div>
+                <div class="cards-container" data-list-id="${list.id}">
+                    ${list.cards.length > 0 ?
+                    list.cards.map(card => createCardElement(card)).join('') :
+                    '<div class="empty-state"><i class="fas fa-tasks"></i><p>No hay tarjetas</p></div>'
+                }
+                </div>
+                <div class="add-card">
+                    <i class="fas fa-plus"></i> Añadir una tarjeta
+                </div>
+            `;
+
+            // Configurar eventos de arrastrar y soltar
+            const cardsContainer = listElement.querySelector('.cards-container');
+            setupDragAndDrop(cardsContainer);
+
+            // Evento para añadir tarjeta
+            const addCardButton = listElement.querySelector('.add-card');
+            addCardButton.addEventListener('click', () => showAddCardForm(list.id));
+
+            return listElement;
+        }
+
+        // Crear elemento de tarjeta
+        function createCardElement(card) {
+            const labelsHtml = card.labels.map(label =>
+                `<div class="label label-${label}" title="${availableLabels.find(l => l.id === label)?.name || ''}"></div>`
+            ).join('');
+
+            // Contar comentarios
+            const commentCount = card.comments.length;
+
+            // Obtener fecha de creación aproximada
+            const createdDate = new Date(card.id);
+            const formattedDate = createdDate.toLocaleDateString('es-ES', {
+                month: 'short',
+                day: 'numeric'
+            });
+
+            return `
+                <div class="card" draggable="true" data-card-id="${card.id}">
+                    <div class="card-labels">${labelsHtml}</div>
+                    <div class="card-title">${card.title}</div>
+                    ${card.description ? `<div class="card-description">${card.description}</div>` : ''}
+                    <div class="card-footer">
+                        <div class="card-meta">
+                            ${commentCount > 0 ? `
+                                <div class="meta-item">
+                                    <i class="fas fa-comment"></i> ${commentCount}
+                                </div>
+                            ` : ''}
+                            <div class="meta-item">
+                                <i class="far fa-calendar"></i> ${formattedDate}
+                            </div>
+                        </div>
+                        <div class="card-labels">
+                            ${card.labels.slice(0, 2).map(label =>
+                `<div class="label label-sm label-${label}"></div>`
+            ).join('')}
+                            ${card.labels.length > 2 ? `<div style="color: var(--gray-500); font-size: 12px;">+${card.labels.length - 2}</div>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Configurar eventos de arrastrar y soltar
+        function setupDragAndDrop(container) {
+            // Eventos para el elemento que se arrastra
+            container.addEventListener('dragstart', function (e) {
+                if (e.target.classList.contains('card')) {
+                    draggedCard = e.target;
+                    draggedCardList = container;
+                    setTimeout(() => {
+                        e.target.classList.add('dragging');
+                    }, 0);
+                }
+            });
+
+            container.addEventListener('dragend', function (e) {
+                if (e.target.classList.contains('card')) {
+                    e.target.classList.remove('dragging');
+                    // Eliminar todas las zonas de drop
+                    document.querySelectorAll('.dropzone').forEach(dz => dz.remove());
+                }
+            });
+
+            // Eventos para el contenedor de destino
+            container.addEventListener('dragover', function (e) {
+                e.preventDefault();
+
+                // Crear zona de drop si no existe
+                if (!container.querySelector('.dropzone')) {
+                    const dropzone = document.createElement('div');
+                    dropzone.className = 'dropzone';
+                    container.appendChild(dropzone);
+                }
+
+                // Encontrar la tarjeta sobre la que estamos
+                const afterElement = getDragAfterElement(container, e.clientY);
+                const dropzone = container.querySelector('.dropzone');
+
+                if (afterElement) {
+                    container.insertBefore(dropzone, afterElement);
+                } else {
+                    container.appendChild(dropzone);
+                }
+            });
+
+            container.addEventListener('drop', function (e) {
+                e.preventDefault();
+
+                if (draggedCard) {
+                    const afterElement = getDragAfterElement(container, e.clientY);
+                    const dropzone = container.querySelector('.dropzone');
+
+                    if (afterElement) {
+                        container.insertBefore(draggedCard, afterElement);
+                    } else {
+                        container.appendChild(draggedCard);
+                        // Añadir animación
+                        draggedCard.style.transform = 'scale(1.02)';
+                        setTimeout(() => {
+                            draggedCard.style.transform = '';
+                        }, 300);
+                    }
+
+                    dropzone.remove();
+
+                    // Actualizar el estado del tablero
+                    updateBoardAfterDrag(
+                        parseInt(draggedCardList.getAttribute('data-list-id')),
+                        parseInt(draggedCard.getAttribute('data-card-id')),
+                        parseInt(container.getAttribute('data-list-id')),
+                        afterElement ? parseInt(afterElement.getAttribute('data-card-id')) : null
+                    );
+                }
+            });
+        }
+
+        // Obtener el elemento después del cual colocar la tarjeta arrastrada
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.card:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        // Actualizar el estado del tablero después de arrastrar una tarjeta
+        function updateBoardAfterDrag(fromListId, cardId, toListId, afterCardId) {
+            // Encontrar la lista de origen y la tarjeta
+            const fromList = boardState.lists.find(list => list.id === fromListId);
+            const cardIndex = fromList.cards.findIndex(card => card.id === cardId);
+            const card = fromList.cards[cardIndex];
+
+            // Eliminar la tarjeta de la lista de origen
+            fromList.cards.splice(cardIndex, 1);
+
+            // Encontrar la lista de destino
+            const toList = boardState.lists.find(list => list.id === toListId);
+
+            // Insertar la tarjeta en la lista de destino
+            if (afterCardId) {
+                const afterCardIndex = toList.cards.findIndex(card => card.id === afterCardId);
+                toList.cards.splice(afterCardIndex, 0, card);
+            } else {
+                toList.cards.push(card);
+            }
+
+            // Guardar en localStorage
+            saveBoardToStorage();
+        }
+
+        // Mostrar formulario para añadir lista
+        function showAddListForm() {
+            const addListButton = document.querySelector('.add-list');
+            addListButton.style.display = 'none';
+
+            const formContainer = document.createElement('div');
+            formContainer.className = 'form-container';
+            formContainer.innerHTML = `
+                <input type="text" class="form-input" placeholder="Introduce el título de la lista..." autofocus>
+                <div class="form-actions">
+                    <button class="form-submit"><i class="fas fa-plus"></i> Añadir lista</button>
+                    <span class="form-cancel"><i class="fas fa-times"></i></span>
+                </div>
+            `;
+
+            document.querySelector('.board').appendChild(formContainer);
+
+            const input = formContainer.querySelector('.form-input');
+            const submitButton = formContainer.querySelector('.form-submit');
+            const cancelButton = formContainer.querySelector('.form-cancel');
+
+            submitButton.addEventListener('click', function () {
+                const title = input.value.trim();
+                if (title) {
+                    addList(title);
+                    formContainer.remove();
+                    addListButton.style.display = 'flex';
+                }
+            });
+
+            cancelButton.addEventListener('click', function () {
+                formContainer.remove();
+                addListButton.style.display = 'flex';
+            });
+
+            input.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    submitButton.click();
+                }
+            });
+        }
+
+        // Añadir nueva lista
+        function addList(title) {
+            const newList = {
+                id: Date.now(), // ID único basado en timestamp
+                title: title,
+                cards: []
+            };
+
+            boardState.lists.push(newList);
+            renderBoard();
+            saveBoardToStorage();
+        }
+
+        // Mostrar formulario para añadir tarjeta
+        function showAddCardForm(listId) {
+            const listElement = document.querySelector(`.list[data-list-id="${listId}"]`);
+            const addCardButton = listElement.querySelector('.add-card');
+            addCardButton.style.display = 'none';
+
+            const formContainer = document.createElement('div');
+            formContainer.className = 'form-container';
+            formContainer.innerHTML = `
+                <textarea class="form-input" placeholder="Introduce un título para esta tarjeta..." autofocus></textarea>
+                <div class="form-actions">
+                    <button class="form-submit"><i class="fas fa-plus"></i> Añadir tarjeta</button>
+                    <span class="form-cancel"><i class="fas fa-times"></i></span>
+                </div>
+            `;
+
+            listElement.insertBefore(formContainer, addCardButton);
+
+            const textarea = formContainer.querySelector('.form-input');
+            const submitButton = formContainer.querySelector('.form-submit');
+            const cancelButton = formContainer.querySelector('.form-cancel');
+
+            // Ajustar altura del textarea automáticamente
+            textarea.addEventListener('input', function () {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+
+            submitButton.addEventListener('click', function () {
+                const title = textarea.value.trim();
+                if (title) {
+                    addCard(listId, title);
+                    formContainer.remove();
+                    addCardButton.style.display = 'flex';
+                }
+            });
+
+            cancelButton.addEventListener('click', function () {
+                formContainer.remove();
+                addCardButton.style.display = 'flex';
+            });
+
+            textarea.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    submitButton.click();
+                }
+            });
+        }
+
+        // Añadir nueva tarjeta
+        function addCard(listId, title) {
+            const list = boardState.lists.find(list => list.id === listId);
+            const newCard = {
+                id: Date.now(),
+                title: title,
+                description: '',
+                labels: [],
+                comments: []
+            };
+
+            list.cards.push(newCard);
+            renderBoard();
+            saveBoardToStorage();
+        }
+
+        // Configurar event listeners globales
+        function setupEventListeners() {
+            // Evento para abrir modal de tarjeta
+            document.addEventListener('click', function (e) {
+                if (e.target.classList.contains('card') || e.target.closest('.card')) {
+                    const cardElement = e.target.classList.contains('card') ?
+                        e.target : e.target.closest('.card');
+                    const cardId = parseInt(cardElement.getAttribute('data-card-id'));
+                    openCardModal(cardId);
+                }
+            });
+
+            // Evento para cerrar modal
+            document.getElementById('modal-close').addEventListener('click', closeCardModal);
+
+            // Evento para guardar cambios en la tarjeta
+            document.getElementById('modal-card-title').addEventListener('blur', saveCardChanges);
+            document.getElementById('modal-card-description').addEventListener('blur', saveCardChanges);
+
+            // Evento para añadir comentario
+            document.getElementById('add-comment').addEventListener('click', addComment);
+
+            // Evento para abrir modal de etiquetas
+            document.getElementById('add-label').addEventListener('click', openLabelsModal);
+
+            // Evento para abrir modal de mover tarjeta
+            document.getElementById('change-list').addEventListener('click', openMoveModal);
+
+            // Evento para eliminar tarjeta
+            document.getElementById('delete-card').addEventListener('click', deleteCard);
+
+            // Eventos para guardar y cargar tablero
+            document.getElementById('save-board').addEventListener('click', saveBoardToStorage);
+            document.getElementById('load-board').addEventListener('click', loadBoardFromStorage);
+
+            // Cerrar modal al hacer clic fuera
+            document.getElementById('card-modal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeCardModal();
+                }
+            });
+
+            // Eventos para el modal de etiquetas
+            document.getElementById('labels-modal-close').addEventListener('click', closeLabelsModal);
+            document.getElementById('cancel-labels').addEventListener('click', closeLabelsModal);
+            document.getElementById('save-labels').addEventListener('click', saveLabels);
+
+            // Eventos para el modal de mover
+            document.getElementById('move-modal-close').addEventListener('click', closeMoveModal);
+            document.getElementById('cancel-move').addEventListener('click', closeMoveModal);
+            document.getElementById('save-move').addEventListener('click', saveMove);
+
+            // Cerrar submodales al hacer clic fuera
+            document.getElementById('labels-modal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeLabelsModal();
+                }
+            });
+
+            document.getElementById('move-modal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeMoveModal();
+                }
+            });
+        }
+
+        // Abrir modal de tarjeta
+        function openCardModal(cardId) {
+            currentCardId = cardId;
+            const card = findCardById(cardId);
+
+            if (card) {
+                document.getElementById('modal-card-title').value = card.title;
+                document.getElementById('modal-card-description').value = card.description;
+                renderLabels(card.labels);
+                renderComments(card.comments);
+                document.getElementById('card-modal').style.display = 'flex';
+
+                // Añadir animación de entrada
+                document.querySelector('.modal-content').style.animation = 'modalFadeIn 0.3s ease';
+            }
+        }
+
+        // Cerrar modal de tarjeta
+        function closeCardModal() {
+            document.getElementById('card-modal').style.display = 'none';
+            currentCardId = null;
+        }
+
+        // Encontrar tarjeta por ID
+        function findCardById(cardId) {
+            for (const list of boardState.lists) {
+                const card = list.cards.find(card => card.id === cardId);
+                if (card) return card;
+            }
+            return null;
+        }
+
+        // Guardar cambios en la tarjeta
+        function saveCardChanges() {
+            if (!currentCardId) return;
+
+            const card = findCardById(currentCardId);
+            if (card) {
+                card.title = document.getElementById('modal-card-title').value;
+                card.description = document.getElementById('modal-card-description').value;
+                saveBoardToStorage();
+            }
+        }
+
+        // Renderizar etiquetas en el modal
+        function renderLabels(labels) {
+            const labelsContainer = document.getElementById('modal-card-labels');
+            labelsContainer.innerHTML = '';
+
+            if (labels.length === 0) {
+                labelsContainer.innerHTML = '<p style="color: var(--gray-500); font-style: italic;">No hay etiquetas asignadas</p>';
+                return;
+            }
+
+            labels.forEach(labelId => {
+                const label = availableLabels.find(l => l.id === labelId);
+                if (label) {
+                    const labelElement = document.createElement('div');
+                    labelElement.className = `label label-${label.color}`;
+                    labelElement.setAttribute('data-label-id', label.id);
+                    labelElement.title = label.name;
+                    labelsContainer.appendChild(labelElement);
+                }
+            });
+        }
+
+        // Renderizar comentarios
+        function renderComments(comments) {
+            const commentsContainer = document.getElementById('modal-card-comments');
+            commentsContainer.innerHTML = '';
+
+            if (comments.length === 0) {
+                commentsContainer.innerHTML = '<p style="color: var(--gray-500); font-style: italic; text-align: center; padding: 20px;">No hay comentarios</p>';
+                return;
+            }
+
+            comments.forEach(comment => {
+                const commentDate = new Date(comment.timestamp).toLocaleDateString('es-ES', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment';
+                commentElement.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-avatar">${comment.author.substring(0, 2).toUpperCase()}</div>
+                        <div class="comment-author">${comment.author}</div>
+                        <div class="comment-date">${commentDate}</div>
+                    </div>
+                    <div class="comment-text">${comment.text}</div>
+                `;
+                commentsContainer.appendChild(commentElement);
+            });
+        }
+
+        // Añadir comentario
+        function addComment() {
+            if (!currentCardId) return;
+
+            const commentText = document.getElementById('new-comment').value.trim();
+            if (!commentText) return;
+
+            const card = findCardById(currentCardId);
+            if (card) {
+                card.comments.push({
+                    id: Date.now(),
+                    author: 'Tú',
+                    text: commentText,
+                    timestamp: new Date().toISOString()
+                });
+
+                document.getElementById('new-comment').value = '';
+                renderComments(card.comments);
+                saveBoardToStorage();
+            }
+        }
+
+        // Eliminar tarjeta
+        function deleteCard() {
+            if (!currentCardId) return;
+
+            if (confirm('¿Estás seguro de que quieres eliminar esta tarjeta? Esta acción no se puede deshacer.')) {
+                for (const list of boardState.lists) {
+                    const cardIndex = list.cards.findIndex(card => card.id === currentCardId);
+                    if (cardIndex !== -1) {
+                        list.cards.splice(cardIndex, 1);
+                        break;
+                    }
+                }
+
+                closeCardModal();
+                renderBoard();
+                saveBoardToStorage();
+            }
+        }
+
+        // Abrir modal de etiquetas
+        function openLabelsModal() {
+            if (!currentCardId) return;
+
+            const card = findCardById(currentCardId);
+            if (!card) return;
+
+            // Inicializar las etiquetas seleccionadas
+            selectedLabels = [...card.labels];
+
+            // Renderizar las opciones de etiquetas
+            const labelsList = document.getElementById('labels-list');
+            labelsList.innerHTML = '';
+
+            availableLabels.forEach(label => {
+                const isSelected = selectedLabels.includes(label.id);
+
+                const labelOption = document.createElement('div');
+                labelOption.className = `label-option ${isSelected ? 'selected' : ''}`;
+                labelOption.innerHTML = `
+                    <div class="label-preview label-${label.color}"></div>
+                    <div class="label-name">${label.name}</div>
+                    <input type="checkbox" class="label-checkbox" ${isSelected ? 'checked' : ''} data-label-id="${label.id}">
+                `;
+
+                labelOption.addEventListener('click', function (e) {
+                    if (e.target.type !== 'checkbox') {
+                        const checkbox = this.querySelector('.label-checkbox');
+                        checkbox.checked = !checkbox.checked;
+                        toggleLabelSelection(label.id, checkbox.checked);
+                        this.classList.toggle('selected', checkbox.checked);
+                    }
+                });
+
+                const checkbox = labelOption.querySelector('.label-checkbox');
+                checkbox.addEventListener('change', function () {
+                    toggleLabelSelection(label.id, this.checked);
+                    labelOption.classList.toggle('selected', this.checked);
+                });
+
+                labelsList.appendChild(labelOption);
+            });
+
+            document.getElementById('labels-modal').style.display = 'flex';
+        }
+
+        // Alternar selección de etiqueta
+        function toggleLabelSelection(labelId, isSelected) {
+            if (isSelected && !selectedLabels.includes(labelId)) {
+                selectedLabels.push(labelId);
+            } else if (!isSelected && selectedLabels.includes(labelId)) {
+                const index = selectedLabels.indexOf(labelId);
+                selectedLabels.splice(index, 1);
+            }
+        }
+
+        // Cerrar modal de etiquetas
+        function closeLabelsModal() {
+            document.getElementById('labels-modal').style.display = 'none';
+        }
+
+        // Guardar etiquetas seleccionadas
+        function saveLabels() {
+            if (!currentCardId) return;
+
+            const card = findCardById(currentCardId);
+            if (card) {
+                card.labels = [...selectedLabels];
+                renderLabels(card.labels);
+                closeLabelsModal();
+                saveBoardToStorage();
+            }
+        }
+
+        // Abrir modal de mover tarjeta
+        function openMoveModal() {
+            if (!currentCardId) return;
+
+            const moveOptions = document.getElementById('move-options');
+            moveOptions.innerHTML = '';
+
+            // Encontrar la lista actual de la tarjeta
+            let currentListId = null;
+            for (const list of boardState.lists) {
+                if (list.cards.some(card => card.id === currentCardId)) {
+                    currentListId = list.id;
+                    break;
+                }
+            }
+
+            // Crear opciones para cada lista
+            boardState.lists.forEach(list => {
+                const isCurrent = list.id === currentListId;
+
+                const moveOption = document.createElement('div');
+                moveOption.className = `move-option ${isCurrent ? 'selected' : ''}`;
+                moveOption.innerHTML = `
+                    <span class="move-option-icon">${isCurrent ? '📍' : '📋'}</span>
+                    <span>${list.title}</span>
+                    <input type="radio" name="move-list" value="${list.id}" ${isCurrent ? 'checked' : ''}>
+                `;
+
+                moveOption.addEventListener('click', function () {
+                    if (!isCurrent) {
+                        document.querySelectorAll('.move-option').forEach(opt => opt.classList.remove('selected'));
+                        this.classList.add('selected');
+                        const radio = this.querySelector('input[type="radio"]');
+                        radio.checked = true;
+                    }
+                });
+
+                moveOptions.appendChild(moveOption);
+            });
+
+            document.getElementById('move-modal').style.display = 'flex';
+        }
+
+        // Cerrar modal de mover
+        function closeMoveModal() {
+            document.getElementById('move-modal').style.display = 'none';
+        }
+
+        // Guardar movimiento de tarjeta
+        function saveMove() {
+            if (!currentCardId) return;
+
+            const selectedListId = parseInt(document.querySelector('input[name="move-list"]:checked').value);
+
+            // Encontrar la lista actual de la tarjeta
+            let currentListId = null;
+            let cardIndex = -1;
+            let card = null;
+
+            for (const list of boardState.lists) {
+                const index = list.cards.findIndex(c => c.id === currentCardId);
+                if (index !== -1) {
+                    currentListId = list.id;
+                    cardIndex = index;
+                    card = list.cards[index];
+                    break;
+                }
+            }
+
+            // Si la tarjeta ya está en la lista seleccionada, no hacer nada
+            if (currentListId === selectedListId) {
+                closeMoveModal();
+                return;
+            }
+
+            // Mover la tarjeta a la nueva lista
+            if (card) {
+                // Eliminar de la lista actual
+                const currentList = boardState.lists.find(list => list.id === currentListId);
+                currentList.cards.splice(cardIndex, 1);
+
+                // Añadir a la nueva lista
+                const newList = boardState.lists.find(list => list.id === selectedListId);
+                newList.cards.push(card);
+
+                closeMoveModal();
+                closeCardModal();
+                renderBoard();
+                saveBoardToStorage();
+            }
+        }
+
+        // Guardar tablero en localStorage
+        function saveBoardToStorage() {
+            localStorage.setItem('kanbanBoard', JSON.stringify(boardState));
+
+            // Mostrar indicador de guardado
+            const indicator = document.getElementById('saved-indicator');
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        // Cargar tablero desde localStorage
+        function loadBoardFromStorage() {
+            const savedBoard = localStorage.getItem('kanbanBoard');
+            if (savedBoard) {
+                boardState = JSON.parse(savedBoard);
+                renderBoard();
+
+                // Mostrar mensaje de éxito
+                alert('Tablero cargado correctamente');
+            } else {
+                alert('No hay ningún tablero guardado. Se cargarán los datos de ejemplo.');
+            }
+        }
+    </script>
+</body>
+
+</html>
